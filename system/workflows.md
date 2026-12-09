@@ -39,3 +39,5 @@ snapshot의 상위 ID·expected·pending을 읽고 충돌 없는 이벤트만 in
 
 자료 수집·지식 추출·적용 조건·판단 변화·질문/퀴즈/보고서는 [지식 흐름](knowledge-workflow.md)을 따른다.
 notes의 근거 있는 원칙을 다음 작업에 재사용하되 프로젝트 현재 상태는 snapshot으로 확인한다.
+
+세션 시작·재개 시 정본과 현재 checkout을 대조하고 [작업 재개 절차](continuity.md)를 따른다.

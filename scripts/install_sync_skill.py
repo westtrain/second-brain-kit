@@ -24,6 +24,7 @@ def install(target, personal_root, config_source=None):
     source = ROOT / 'skills/second-brain-sync'
     files = {'SKILL.md': source / 'SKILL.md', 'scripts/route.py': source / 'scripts/route.py',
              'scripts/github_scope.py': ROOT / 'scripts/github_scope.py',
+             'scripts/continuity.py': ROOT / 'scripts/continuity.py',
              'scripts/project_registry.py': ROOT / 'scripts/project_registry.py',
              'references/experience-export.md': source / 'references/experience-export.md',
              'references/knowledge.md': source / 'references/knowledge.md'}

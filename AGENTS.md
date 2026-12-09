@@ -19,3 +19,5 @@ MCP 없이도 기존 CLI를 사용할 수 있다. 검색 결과와 최신 snapsh
 배포본 변경은 기능 브랜치와 worktree에서 검사한다. 최초 공개 import와 버전 태그는 검증 후 수행할 수 있다.
 
 지원 AI의 지침 발견·스킬 설치는 system/ai-providers.md를 따른다. 업무의 findings·incidents·경험 검토 절차를 함께 유지한다.
+
+세션 시작·재개 시 정본과 현재 checkout을 대조하고 [작업 재개 절차](system/continuity.md)를 따른다.

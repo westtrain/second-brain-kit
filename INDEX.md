@@ -41,6 +41,7 @@
 - [system/backup-restore.md](system/backup-restore.md)
 - [system/bootstrap.md](system/bootstrap.md)
 - [system/company-career.md](system/company-career.md)
+- [system/continuity.md](system/continuity.md)
 - [system/conventions.md](system/conventions.md)
 - [system/experience-export.md](system/experience-export.md)
 - [system/git-workflow.md](system/git-workflow.md)

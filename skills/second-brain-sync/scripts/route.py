@@ -9,6 +9,12 @@ import sys
 import unicodedata
 
 try:
+    from continuity import checkout_state
+except ModuleNotFoundError:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+    from continuity import checkout_state
+
+try:
     import project_registry as registry
 except ModuleNotFoundError:
     sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'scripts'))
@@ -27,7 +33,7 @@ def instruction_state(root, known=None):
         'AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'README.md', 'MEMORY.md', 'system/memory-maintenance.md', 'system/principles.md', 'system/privacy.md',
         'system/conventions.md', 'system/workflows.md', 'system/git-workflow.md', 'system/bootstrap.md',
         'system/session-handoff.md', 'system/project-registry-guide.md',
-        'system/experience-export.md', 'system/company-career.md',
+        'system/experience-export.md', 'system/company-career.md', 'system/continuity.md',
         'findings/README.md', 'incidents/README.md')]
     files = []
     for base, name in selected:
@@ -128,7 +134,7 @@ def discover(config, scope, project=None, known_instructions=None):
         status = 'registration_required'
     return {'status': status, 'scope': scope, 'root': str(root), 'candidates': candidates,
             'instructions': instructions,
-            'expected_registry': revision,
+            'checkout': checkout_state(root), 'expected_registry': revision,
             'instruction': 'Only registered identity permits saving. Compare purpose; register a distinct new project or clarify.'}
 
 

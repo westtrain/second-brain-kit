@@ -5,7 +5,7 @@ description: >-
   개인·업무를 분리하고 불변 세션 기록·프로젝트 등록부·linked worktree 절차를 따른다.
 metadata:
   category: workflow
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # 세컨브레인 동기화
@@ -108,3 +108,13 @@ Claude·Codex·Gemini·Grok 공통 기준은 AGENTS.md와 이 스킬이며 플�
 
 자료 수집·지식 추출·질문·퀴즈·보고서·판단 변화 요청은 [지식 흐름](references/knowledge.md)을 읽고 처리한다.
 일반 프로젝트 저장·통합은 위 절차를 유지한다. 질문·학습 요청은 저장 승인으로 확대하지 않는다.
+
+
+## 작업 재개와 실제 건강 점검
+
+route의 checkout.read_canonical이 true이면 현재 폴더의 기록을 최신으로 간주하지 않는다. 반환된 정본에서 조회하며 자동 reset·merge하지 않는다.
+새 세션·compact 뒤에는 선택한 정본의 system/continuity.md를 읽는다. 설치본 밖 상대 링크를 가정하지 않는다.
+재개 도구는 정본 scripts/continuity.py다. resume으로 최신 pending과 인계 후보를 찾고 ID를 명시해 선택한다.
+확정 조건·다음 행동은 handoff로 기존 세션 저장·Git 절차에 보존한다. 사용자 요청이나 승인된 추적 범위에서만 저장한다.
+임시 파일을 장기 기억으로 삼거나 대화 전체·사용자 원문을 자동 수집하지 않는다. Claude 훅 없이 Codex·Gemini·Grok도 같은 CLI를 쓴다.
+doctor는 실제 자동화 결과를 별도로 보고하며 환경 검사·로그인 상태를 AI 실행 성공으로 해석하지 않는다.
