@@ -234,3 +234,9 @@ python3 scripts/backup.py --help
 실제 메모·기기 설정·자격증명 대신 가상 재현 사례를 사용합니다. [기여 안내](CONTRIBUTING.md).
 
 [MIT 라이선스](LICENSE). 도구·지침·가상 예제만 공개하며 실제 기록과 기존 운영 저장소의 Git 이력은 포함하지 않습니다.
+
+## 세션·기기 전환 뒤 작업 재개
+
+설정된 정본과 오래된 작업 폴더를 대조하고, 정확한 경계 조건·다음 행동을 Git 세션으로 보존합니다.
+`continuity.py resume`은 인계 후보와 최신 pending을 조회하고, `handoff`는 기존 Git 저장 절차를 사용하며,
+`doctor`는 환경 검사와 실제 자동화 결과를 구분합니다. [입력 형식·재개 절차](system/continuity.md).
