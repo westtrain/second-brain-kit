@@ -84,6 +84,8 @@ class ContinuityTests(unittest.TestCase):
         with self.assertRaises(ValueError): c.handoff_body(data)
         data=payload();data['constraints']=['ghp_'+'a'*30]
         with self.assertRaises(ValueError): c.handoff_body(data)
+        data=payload();data['constraints']=['password: '+'synthetic-value']
+        with self.assertRaises(ValueError): c.handoff_body(data)
 
     def test_stale_worktree_detected_without_mutating_it(self):
         old=self.base/'old'

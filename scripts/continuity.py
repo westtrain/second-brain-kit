@@ -70,6 +70,10 @@ def handoff_body(data):
     for field in FIELDS[1:]:
         if not isinstance(data[field], list) or not all(isinstance(x, str) and x.strip() for x in data[field]):
             raise ValueError('handoff lists must contain nonempty strings')
+    # Check raw fields too: JSON escaping must not hide line-based secret patterns.
+    for field in FIELDS:
+        for value in ([data[field]] if field == 'focus' else data[field]):
+            session_sync.secret_check(value)
     # JSON encoding preserves exact inequalities, Unicode, newlines and backticks.
     body = '# 작업 재개 기록\n\n' + MARKER + '\n' + json.dumps(data, ensure_ascii=False, indent=2)
     if len(body) > MAX_INPUT:
